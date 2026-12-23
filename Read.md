@@ -6,6 +6,7 @@ Reproducible Docker Compose stacks for self-hosted dedicated game servers, empha
 
 | Directory | Engine / Image | Ports | Persistence |
 | :--- | :--- | :--- | :--- |
+| `minecraft-forge/` | Forge (`itzg/minecraft-server`, Aikar flags) | `25565/tcp` | `./data` |
 | `cod4x/` | Call of Duty 4X (`qmcgaw/cod4`) | `28960/udp`, `28960/tcp`, `8000/tcp` | `./main`, `./zone`, `./mods`, `./usermaps`, `./logs` |
 
 ## Prerequisites
