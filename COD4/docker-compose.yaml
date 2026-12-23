@@ -1,0 +1,25 @@
+services:
+  cod4x:
+    image: qmcgaw/cod4:latest
+    container_name: cod4x-server
+    restart: unless-stopped
+    ports:
+      - "${COD4_GAME_PORT:-28960}:28960/udp"
+      - "${COD4_GAME_PORT:-28960}:28960/tcp"
+      - "${COD4_HTTP_PORT:-8000}:8000/tcp"
+    environment:
+      HTTP_SERVER: ${COD4_HTTP_SERVER:-on}
+      ROOT_URL: ${COD4_ROOT_URL:-/}
+    volumes:
+      - ./main:/home/user/cod4/main:ro
+      - ./zone:/home/user/cod4/zone:ro
+      - ./mods:/home/user/cod4/mods
+      - ./usermaps:/home/user/cod4/usermaps:ro
+      - ./logs:/home/user/.callofduty4
+    command: >
+      +set dedicated 2
+      +set sv_maxclients ${COD4_MAX_CLIENTS:-32}
+      +set ui_maxclients ${COD4_MAX_CLIENTS:-32}
+      +exec server.cfg
+      +map ${COD4_START_MAP:-mp_crash}
+    mem_limit: 2048m
